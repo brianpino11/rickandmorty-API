@@ -1,0 +1,176 @@
+/* === RESET GENERAL === */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  font-family: "Poppins", system-ui, -apple-system, sans-serif;
+}
+
+/* === FONDO CON EFECTO === */
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0a001a 0%, #000 100%);
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(2px 2px at 20px 20px, #39ff14, transparent),
+              radial-gradient(2px 2px at 100px 100px, #00fff7, transparent),
+              radial-gradient(2px 2px at 50px 200px, #fff, transparent);
+  animation: stars 30s linear infinite;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+@keyframes stars {
+  from { transform: translateY(0); }
+  to { transform: translateY(-500px); }
+}
+
+/* === TÍTULO === */
+.title {
+  text-align: center;
+  padding: 2rem 0;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #00fff7;
+  text-shadow: 0 0 15px #00fff7, 0 0 30px #39ff14;
+  border-bottom: 2px solid rgba(0, 255, 247, 0.4);
+  letter-spacing: 2px;
+  position: relative;
+  z-index: 2;
+}
+
+/* === CONTENEDOR PRINCIPAL === */
+#div {
+  padding: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+/* === TARJETAS === */
+.cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 260px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(0, 255, 247, 0.4);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  box-shadow: 0 0 15px rgba(0, 255, 247, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+
+.cart:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 0 25px rgba(0, 255, 247, 0.6);
+}
+
+.cart img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 1rem;
+  border: 2px solid rgba(0, 255, 247, 0.3);
+}
+
+.cart h1 {
+  font-size: 2rem;
+  margin-top: 1.2rem;
+  color: #39ff14;
+  text-align: center;
+  text-shadow: 0 0 10px #39ff14;
+}
+
+.cart p {
+  font-size: 1.5rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* === ESTADOS === */
+.Alive {
+  color: #39ff14;
+  font-weight: bold;
+  text-shadow: 0 0 10px #39ff14;
+}
+
+.Dead {
+  color: #ff004c;
+  font-weight: bold;
+  text-shadow: 0 0 10px #ff004c;
+}
+
+.unknown {
+  color: #ffcc00;
+  font-weight: bold;
+  text-shadow: 0 0 10px #ffcc00;
+}
+
+/* === LOADER === */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+#loader.hidden {
+  display: none;
+}
+
+#loader img {
+  width: 7rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 10px #00fff7);
+}
+
+.parLoader {
+  font-size: 1.8rem;
+  color: #00fff7;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px #00fff7;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .title {
+    font-size: 2.4rem;
+  }
+
+  .cart {
+    width: 90%;
+  }
+
+  .cart img {
+    height: 200px;
+  }
+}
